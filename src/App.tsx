@@ -215,6 +215,8 @@ projectData.forEach(p => {
   }
 });
 
+type SocialBrand = 'whatsapp' | 'email' | 'github' | 'medium' | 'linkedin';
+
 function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof window !== 'undefined') {
@@ -223,18 +225,69 @@ function App() {
     }
     return 'light';
   });
+  const [hasToggledTheme, setHasToggledTheme] = useState(false);
+  const [hideThemeHint, setHideThemeHint] = useState(false);
   const [activeCategory, setActiveCategory] = useState<'web' | 'graphic'>('web');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [highlightSocials, setHighlightSocials] = useState(false);
+  const [activeSocial, setActiveSocial] = useState<{
+    offset: number;
+    brand: SocialBrand;
+  } | null>(null);
+  const socialsTimerRef = useRef<number | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  const handleSocialEnter = (
+    e: React.MouseEvent<HTMLAnchorElement> | React.FocusEvent<HTMLAnchorElement>,
+    brand: SocialBrand
+  ) => {
+    const icon = e.currentTarget;
+    const parent = icon.parentElement;
+    if (!parent) return;
+    // Hitung posisi relatif terhadap deretan ikon (bukan offsetParent)
+    const iconRect = icon.getBoundingClientRect();
+    const parentRect = parent.getBoundingClientRect();
+    const iconCenter = iconRect.left + iconRect.width / 2;
+    const parentCenter = parentRect.left + parentRect.width / 2;
+    setActiveSocial({ offset: Math.round(iconCenter - parentCenter), brand });
+  };
+
+  const triggerSocialsHighlight = () => {
+    setHighlightSocials(true);
+    if (socialsTimerRef.current) {
+      window.clearTimeout(socialsTimerRef.current);
+    }
+    socialsTimerRef.current = window.setTimeout(() => {
+      setHighlightSocials(false);
+    }, 1400);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (socialsTimerRef.current) {
+        window.clearTimeout(socialsTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('portfolio-theme', theme);
   }, [theme]);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setHideThemeHint(window.scrollY > 140);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+    setHasToggledTheme(true);
   };
 
   const scrollProjects = (direction: 'left' | 'right') => {
@@ -334,28 +387,76 @@ function App() {
         <span className="bg-orb orb-4" />
       </div>
 
-      {/* Floating Theme Toggle */}
-      <button
-        type="button"
-        className={`theme-toggle ${theme === 'dark' ? 'is-dark' : ''}`}
-        onClick={toggleTheme}
-        aria-label={theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
-        aria-pressed={theme === 'dark'}
-        title={theme === 'dark' ? 'Beralih ke mode terang' : 'Beralih ke mode gelap'}
-      >
-        <span className="theme-toggle-thumb" aria-hidden="true" />
-        <span className={`theme-toggle-icon sun ${theme === 'light' ? 'active' : ''}`} aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+      {/* Floating Theme Toggle + Interactive Callout */}
+      <div className="theme-widget">
+        <button
+          type="button"
+          className={`theme-toggle ${theme === 'dark' ? 'is-dark' : ''}`}
+          onClick={toggleTheme}
+          aria-label={theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
+          aria-pressed={theme === 'dark'}
+          title={theme === 'dark' ? 'Beralih ke mode terang' : 'Beralih ke mode gelap'}
+        >
+          <span className="theme-toggle-thumb" aria-hidden="true" />
+          <span className={`theme-toggle-icon sun ${theme === 'light' ? 'active' : ''}`} aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </span>
+          <span className={`theme-toggle-icon moon ${theme === 'dark' ? 'active' : ''}`} aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          className={`theme-hint ${hideThemeHint ? 'is-hidden' : ''}`}
+          onClick={toggleTheme}
+          aria-label="Klik untuk mengganti tema tampilan"
+        >
+          <span className="theme-hint-text" key={hasToggledTheme ? theme : 'initial'}>
+            {!hasToggledTheme ? (
+              <>
+                <span className="cta-verb-desktop">click</span>
+                <span className="cta-verb-mobile">tap</span> to switch
+                <br />
+                <em>the theme</em>
+              </>
+            ) : (
+              <>
+                try <em>{theme === 'dark' ? 'light mode' : 'dark mode'}</em>
+              </>
+            )}
+          </span>
+          <svg
+            className="theme-hint-arrow"
+            viewBox="0 0 116 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              className="theme-hint-curve"
+              d="M 6 52 C 32 56, 68 52, 68 36 C 68 20, 44 20, 44 36 C 44 54, 78 46, 108 10"
+              stroke="currentColor"
+              strokeWidth="1.65"
+              strokeLinecap="round"
+              strokeDasharray="4.5 4.5"
+            />
+            <path
+              className="theme-hint-head"
+              d="M 98.8 13.2 L 108 10 L 106.8 19.6"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
-        </span>
-        <span className={`theme-toggle-icon moon ${theme === 'dark' ? 'active' : ''}`} aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
-        </span>
-      </button>
+        </button>
+      </div>
 
       <div className="container reveal">
         <div className="name-section">
@@ -427,27 +528,123 @@ function App() {
           <span className="icon-name">SQL</span>
         </div>
 
-        <div className="social-links hero-socials reveal-up">
-          <a href="https://wa.me/6281369826980" target="_blank" rel="noopener noreferrer" className="social-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg>
-            <span className="tooltip">WhatsApp</span>
-          </a>
-          <a href="mailto:fqalamudin@gmail.com" className="social-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 4l-8 5-8-5V6l8 5 8-5v2Z" /></svg>
-            <span className="tooltip">Email</span>
-          </a>
-          <a href="https://github.com/faiqalmdn" target="_blank" rel="noopener noreferrer" className="social-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
-            <span className="tooltip">GitHub</span>
-          </a>
-          <a href="https://medium.com/@fqalamudin" target="_blank" rel="noopener noreferrer" className="social-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.41-3.38 6.41s-3.38-2.87-3.38-6.41 1.51-6.41 3.38-6.41 3.38 2.87 3.38 6.41zM24 12c0 3.17-.53 5.75-1.19 5.75s-1.19-2.58-1.19-5.75.53-5.75 1.19-5.75S24 8.83 24 12z" /></svg>
-            <span className="tooltip">Medium</span>
-          </a>
-          <a href="https://www.linkedin.com/in/muhammad-faiq-alamudin-a4a2b11a0/" target="_blank" rel="noopener noreferrer" className="social-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" /></svg>
-            <span className="tooltip">LinkedIn</span>
-          </a>
+        <div className="hero-socials-wrap reveal-up">
+          <div
+            className={`social-links hero-socials ${highlightSocials ? 'is-pulsing' : ''}`}
+            onMouseLeave={() => setActiveSocial(null)}
+          >
+            <a
+              href="https://wa.me/6281369826980"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-icon whatsapp"
+              onMouseEnter={(e) => handleSocialEnter(e, 'whatsapp')}
+              onFocus={(e) => handleSocialEnter(e, 'whatsapp')}
+              onBlur={() => setActiveSocial(null)}
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg>
+              <span className="tooltip">WhatsApp</span>
+            </a>
+            <a
+              href="mailto:fqalamudin@gmail.com"
+              className="social-icon email"
+              onMouseEnter={(e) => handleSocialEnter(e, 'email')}
+              onFocus={(e) => handleSocialEnter(e, 'email')}
+              onBlur={() => setActiveSocial(null)}
+            >
+              <svg className="email-svg-mono" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 4l-8 5-8-5V6l8 5 8-5v2Z" /></svg>
+              <svg className="email-svg-gmail" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M2 9.5V18.5C2 19.33 2.67 20 3.5 20H6.5V11.8L2 8.4V9.5Z" fill="#4285F4" />
+                <path d="M17.5 20H20.5C21.33 20 22 19.33 22 18.5V8.4L17.5 11.8V20Z" fill="#34A853" />
+                <path d="M17.5 6.2V11.8L22 8.4V6.8C22 5.1 20.22 4.16 18.9 5.15L17.5 6.2Z" fill="#FBBC04" />
+                <path d="M6.5 11.8V6.2L12 10.35L17.5 6.2V11.8L12 15.95L6.5 11.8Z" fill="#EA4335" />
+                <path d="M2 6.8V8.4L6.5 11.8V6.2L5.1 5.15C3.78 4.16 2 5.1 2 6.8Z" fill="#C5221F" />
+              </svg>
+              <span className="tooltip">Email</span>
+            </a>
+            <a
+              href="https://github.com/faiqalmdn"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-icon github"
+              onMouseEnter={(e) => handleSocialEnter(e, 'github')}
+              onFocus={(e) => handleSocialEnter(e, 'github')}
+              onBlur={() => setActiveSocial(null)}
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
+              <span className="tooltip">GitHub</span>
+            </a>
+            <a
+              href="https://medium.com/@fqalamudin"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-icon medium"
+              onMouseEnter={(e) => handleSocialEnter(e, 'medium')}
+              onFocus={(e) => handleSocialEnter(e, 'medium')}
+              onBlur={() => setActiveSocial(null)}
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.41-3.38 6.41s-3.38-2.87-3.38-6.41 1.51-6.41 3.38-6.41 3.38 2.87 3.38 6.41zM24 12c0 3.17-.53 5.75-1.19 5.75s-1.19-2.58-1.19-5.75.53-5.75 1.19-5.75S24 8.83 24 12z" /></svg>
+              <span className="tooltip">Medium</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/mfaiqalamudin"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-icon linkedin"
+              onMouseEnter={(e) => handleSocialEnter(e, 'linkedin')}
+              onFocus={(e) => handleSocialEnter(e, 'linkedin')}
+              onBlur={() => setActiveSocial(null)}
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <rect className="linkedin-inner-bg" x="3" y="2.5" width="18" height="18.5" rx="2" fill="#ffffff" />
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+              <span className="tooltip">LinkedIn</span>
+            </a>
+          </div>
+
+          <div className="socials-pointer-track" aria-hidden="true">
+            <div
+              className={`socials-pointer-mover ${activeSocial ? `brand-${activeSocial.brand}` : ''}`}
+              style={{ '--social-x': `${activeSocial ? activeSocial.offset : 0}px` } as React.CSSProperties}
+            >
+              <svg
+                className="socials-connect-arrow"
+                viewBox="0 0 36 38"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  className="socials-connect-curve"
+                  d="M 2.3 36 C 8.1 32.4, 15.9 24.9, 12.1 20.1 C 8.3 15.4, 1.2 21, 4.9 25.8 C 9.1 31.2, 17.5 20.8, 18 3"
+                  stroke="currentColor"
+                  strokeWidth="1.65"
+                  strokeLinecap="round"
+                  strokeDasharray="4 4"
+                />
+                <path
+                  className="socials-connect-head"
+                  d="M 13.8 8.2 L 18 3 L 22.2 8.2"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className="socials-connect-hint"
+            onClick={triggerSocialsHighlight}
+            aria-label="Pilih salah satu kontak di atas untuk terhubung"
+          >
+            <span className="socials-connect-text">
+              <span className="cta-verb-desktop">click</span>
+              <span className="cta-verb-mobile">tap</span> to <em>connect with me</em>
+            </span>
+          </button>
         </div>
       </div>
 
@@ -646,30 +843,101 @@ function App() {
             </button>
           </div>
 
-          <div className="projects-wrapper">
-            {activeCategory === 'graphic' && (
-              <button
-                className="scroll-nav-btn prev"
-                onClick={() => scrollProjects('left')}
-              >
-                &#10229;
-              </button>
-            )}
-            <div
-              ref={activeCategory === 'graphic' ? scrollRef : null}
-              className={`projects-grid ${activeCategory === 'graphic' ? 'is-graphic' : ''}`}
+          <div className="projects-showcase">
+            <button
+              type="button"
+              className={`projects-callout reveal-up ${activeCategory === 'graphic' ? 'is-graphic' : ''}`}
+              onClick={() => {
+                if (activeCategoryProjects[0]) {
+                  setSelectedProject(activeCategoryProjects[0]);
+                }
+              }}
+              aria-label={
+                activeCategory === 'web'
+                  ? 'Klik proyek untuk melihat detail lengkap'
+                  : 'Klik desain untuk melihat ukuran penuh'
+              }
             >
-              {projectData
-                .filter(project => project.category === activeCategory)
-                .map(project => (
-                  <div
-                    key={project.id}
-                    className="project-card reveal-up"
-                    onClick={() => setSelectedProject(project)}
-                  >
-                    <div className="project-image">
-                      <img src={project.images[0]} alt={project.title} />
-                    </div>
+              <span className="projects-callout-text" key={activeCategory}>
+                {activeCategory === 'web' ? (
+                  <>
+                    <span className="cta-verb-desktop">click</span>
+                    <span className="cta-verb-mobile">tap</span> any project to
+                    <br />
+                    <em>explore the details</em>
+                  </>
+                ) : (
+                  <>
+                    <span className="cta-verb-desktop">click</span>
+                    <span className="cta-verb-mobile">tap</span> any artwork to
+                    <br />
+                    <em>view in full size</em>
+                  </>
+                )}
+              </span>
+              <svg
+                className="projects-callout-arrow"
+                viewBox="0 0 84 56"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  className="projects-callout-curve"
+                  d="M 4 22 C 20 24, 47 30, 47 18 C 47 5, 29 5, 29 18 C 29 34, 52 34, 72 50"
+                  stroke="currentColor"
+                  strokeWidth="1.65"
+                  strokeLinecap="round"
+                  strokeDasharray="4.5 4.5"
+                />
+                <path
+                  className="projects-callout-head"
+                  d="M 69.2 42 L 72 50 L 63.6 49"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+
+            <div className="projects-wrapper">
+              {activeCategory === 'graphic' && (
+                <button
+                  className="scroll-nav-btn prev"
+                  onClick={() => scrollProjects('left')}
+                >
+                  &#10229;
+                </button>
+              )}
+              <div
+                ref={activeCategory === 'graphic' ? scrollRef : null}
+                className={`projects-grid ${activeCategory === 'graphic' ? 'is-graphic' : ''}`}
+              >
+                {projectData
+                  .filter(project => project.category === activeCategory)
+                  .map(project => (
+                    <div
+                      key={project.id}
+                      className="project-card reveal-up"
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => setSelectedProject(project)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setSelectedProject(project);
+                        }
+                      }}
+                    >
+                      <div className="project-image">
+                        <img src={project.images[0]} alt={project.title} />
+                        <span className="project-card-cta" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M7 17L17 7M17 7H8M17 7V16" />
+                          </svg>
+                        </span>
+                      </div>
                     <div className="project-info">
                       {activeCategory === 'graphic' ? (
                         <div className="project-tools">
@@ -724,6 +992,7 @@ function App() {
                 &#10230;
               </button>
             )}
+            </div>
           </div>
         </div>
       </section>
