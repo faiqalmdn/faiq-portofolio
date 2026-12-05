@@ -7,6 +7,7 @@ import ulmLogo from './assets/ulm-logo.png'
 import lspMiLogo from './assets/lsp-mi-logo.jpg'
 import dprdLogo from './assets/dprd-logo.png'
 import smaLogo from './assets/sma-logo.png'
+import dicodingLogo from './assets/dicoding-logo.png'
 
 // Web Project 1 - JDIH DPRD
 import web1_1 from './assets/projects/jdih/p1.png'
@@ -215,10 +216,26 @@ projectData.forEach(p => {
 });
 
 function App() {
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('portfolio-theme');
+      if (saved === 'dark' || saved === 'light') return saved;
+    }
+    return 'light';
+  });
   const [activeCategory, setActiveCategory] = useState<'web' | 'graphic'>('web');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('portfolio-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
 
   const scrollProjects = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
@@ -265,7 +282,7 @@ function App() {
       setCurrentImageIndex(0);
       document.body.style.overflow = 'hidden';
     } else {
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = '';
     }
   }, [selectedProject]);
 
@@ -309,6 +326,37 @@ function App() {
 
   return (
     <>
+      {/* Ambient Monochrome Circular Gradient Background */}
+      <div className="bg-orbs" aria-hidden="true">
+        <span className="bg-orb orb-1" />
+        <span className="bg-orb orb-2" />
+        <span className="bg-orb orb-3" />
+        <span className="bg-orb orb-4" />
+      </div>
+
+      {/* Floating Theme Toggle */}
+      <button
+        type="button"
+        className={`theme-toggle ${theme === 'dark' ? 'is-dark' : ''}`}
+        onClick={toggleTheme}
+        aria-label={theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
+        aria-pressed={theme === 'dark'}
+        title={theme === 'dark' ? 'Beralih ke mode terang' : 'Beralih ke mode gelap'}
+      >
+        <span className="theme-toggle-thumb" aria-hidden="true" />
+        <span className={`theme-toggle-icon sun ${theme === 'light' ? 'active' : ''}`} aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </span>
+        <span className={`theme-toggle-icon moon ${theme === 'dark' ? 'active' : ''}`} aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </span>
+      </button>
+
       <div className="container reveal">
         <div className="name-section">
           <p className="greeting">Hi 👋, my name is</p>
@@ -442,7 +490,22 @@ function App() {
             </div>
 
             <div className="skills-list">
-              {/* Training Item 1 */}
+              {/* Training Item 1 - Coding Camp 2026 */}
+              <div className="skills-item">
+                <div className="skills-logo skills-logo-dicoding">
+                  <img src={dicodingLogo} alt="Dicoding Indonesia Logo" />
+                </div>
+                <div className="skills-info">
+                  <h3 className="skills-name">Coding Camp 2026 Progressive Full-Stack Web Developer</h3>
+                  <p className="skills-org">Dicoding Indonesia</p>
+                  <p className="skills-period">April 2026 – September 2026</p>
+                  <p className="skills-desc">
+                    Coding Camp 2026 powered by DBS Foundation merupakan program self-learning berkolaborasi dengan Dicoding Indonesia. Kelas ini dibagi dalam 3 tahap yakni: Belajar Dasar Pemrograman Web, Belajar Dasar Pemrograman JavaScript, dan Belajar Membuat Front-End Web untuk Pemula.
+                  </p>
+                </div>
+              </div>
+
+              {/* Training Item 2 */}
               <div className="skills-item">
                 <div className="skills-logo">
                   <img src={skilvulLogo} alt="Skilvul Logo" />
