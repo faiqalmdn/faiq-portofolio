@@ -1082,10 +1082,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
+  .reveal,
+  .reveal.active {
     transform: none;
-    transition: none;
   }
 }
 
