@@ -392,19 +392,16 @@ function App() {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('active');
-          observer.unobserve(entry.target);
+        } else {
+          entry.target.classList.remove('active');
         }
       });
     }, {
-      threshold: 0.01,
-      rootMargin: '0px 0px 80px 0px'
+      threshold: 0,
+      rootMargin: '0px 0px 40px 0px'
     });
 
-    revealElements.forEach(el => {
-      if (!el.classList.contains('active')) {
-        observer.observe(el);
-      }
-    });
+    revealElements.forEach(el => observer.observe(el));
 
     return () => observer.disconnect();
   }, [activeCategory]);
