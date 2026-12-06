@@ -148,9 +148,7 @@ body {
   background-color: var(--bg-color);
   color: var(--text-dark);
   font-family: var(--font-sans);
-  overflow-x: hidden;
   overflow-x: clip;
-  overflow-y: auto;
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
@@ -346,6 +344,7 @@ body {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  contain: strict;
 }
 
 .bg-orb {
@@ -1068,19 +1067,23 @@ body {
 /* Scroll Animations */
 .reveal {
   opacity: 0;
-  transform: translateY(30px) scale(0.98);
-  filter: blur(8px);
+  transform: translateY(18px);
   transition:
-    opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform, filter;
+    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal.active {
   opacity: 1;
-  transform: translateY(0) scale(1);
-  filter: blur(0);
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* Projects Section Styles */
@@ -1376,7 +1379,7 @@ body {
 
 .project-card {
   background: var(--project-card-bg);
-  backdrop-filter: blur(15px);
+  backdrop-filter: blur(6px);
   border: 1px solid var(--project-card-border);
   border-radius: 20px;
   overflow: hidden;
@@ -2515,7 +2518,7 @@ body {
   min-width: 0;
   background: var(--card-bg);
   border-radius: 12px;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(6px);
   border: 1px solid var(--card-border);
   transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.35s ease, border-color 0.35s ease;
 }

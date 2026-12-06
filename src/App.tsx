@@ -360,6 +360,9 @@ function App() {
     } else {
       document.body.style.overflow = '';
     }
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [selectedProject]);
 
   const handleNextProject = (e: React.MouseEvent) => {
@@ -379,23 +382,29 @@ function App() {
   };
 
   useEffect(() => {
-    const observerOptions = {
-      threshold: 0.15,
-      rootMargin: '0px 0px -50px 0px'
+    const revealElements = document.querySelectorAll('.reveal, .reveal-up');
+    if (typeof IntersectionObserver === 'undefined') {
+      revealElements.forEach(el => el.classList.add('active'));
+      return;
     }
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('active');
-        } else {
-          entry.target.classList.remove('active');
+          observer.unobserve(entry.target);
         }
       });
-    }, observerOptions);
+    }, {
+      threshold: 0.01,
+      rootMargin: '0px 0px 80px 0px'
+    });
 
-    const revealElements = document.querySelectorAll('.reveal, .reveal-up');
-    revealElements.forEach(el => observer.observe(el));
+    revealElements.forEach(el => {
+      if (!el.classList.contains('active')) {
+        observer.observe(el);
+      }
+    });
 
     return () => observer.disconnect();
   }, [activeCategory]);
