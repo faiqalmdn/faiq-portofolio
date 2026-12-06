@@ -2023,6 +2023,38 @@ body {
   color: var(--text-dark);
 }
 
+.modal-demo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.75rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: 999px;
+  background: var(--name-popup-bg);
+  color: var(--name-popup-color);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.modal-demo-link svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.modal-demo-link:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.modal-demo-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
 /* Custom Scrollbar */
 .modal-images-carousel::-webkit-scrollbar,
 .modal-details::-webkit-scrollbar {

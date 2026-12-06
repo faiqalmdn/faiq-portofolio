@@ -71,6 +71,7 @@ interface Project {
   description: string;
   images: string[];
   tools?: ('figma' | 'canva' | 'illustrator')[];
+  demoUrl?: string;
 
 }
 
@@ -80,6 +81,7 @@ const projectData: Project[] = [
     category: 'web',
     title: 'SkillPath LMS',
     subtitle: 'Full-Stack Learning Management System',
+    demoUrl: 'https://skillpath-lms-demo.netlify.app',
     description: 'Pengembangan platform Learning Management System (LMS) full-stack berbasis web bernama SkillPath LMS yang dibangun menggunakan Laravel 13, PHP 8.3, Inertia.js, React.js, Tailwind CSS, Headless UI, MySQL, dan Vite, serta DomPDF untuk penerbitan sertifikat kelulusan PDF secara otomatis. Sistem pembayaran terintegrasi dengan Midtrans (Midtrans Snap) sebagai payment gateway yang mendukung QRIS, GoPay, Virtual Account (BCA, BNI, BRI, Mandiri, Permata), Kartu Kredit, hingga gerai retail, lengkap dengan validasi kupon diskon/beasiswa dan pemantauan webhook transaksi. Untuk kemudahan akses pengguna, tersedia fitur daftar dan masuk menggunakan akun Google melalui integrasi langsung Google OAuth 2.0 API selain pendaftaran email standar. Fitur utama lainnya mencakup katalog Learning Path terstruktur, ruang belajar interaktif dengan kuis dan ujian akhir, forum diskusi, portal verifikasi sertifikat publik, dashboard progres siswa, serta panel analitik admin.',
     images: [sp1, sp2, sp3, sp4, sp5, sp6, spMidtrans, sp7, sp8, sp9, sp10]
   },
@@ -1103,6 +1105,19 @@ function App() {
                   <div className="modal-body">
                     <h3>Tentang Proyek</h3>
                     <p>{selectedProject.description}</p>
+                    {selectedProject.demoUrl && (
+                      <a
+                        href={selectedProject.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="modal-demo-link"
+                      >
+                        <span>Lihat Live Demo (Netlify)</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M7 17L17 7M17 7H8M17 7V16" />
+                        </svg>
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
