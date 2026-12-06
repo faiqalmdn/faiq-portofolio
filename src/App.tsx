@@ -30,6 +30,19 @@ import web3_1 from './assets/projects/wedding/w1.png'
 import web3_2 from './assets/projects/wedding/w2.png'
 import web3_3 from './assets/projects/wedding/w3.png'
 
+// Web Project 4 - SkillPath LMS
+import sp1 from './assets/projects/skillpath/sp1.png'
+import sp2 from './assets/projects/skillpath/sp2.png'
+import sp3 from './assets/projects/skillpath/sp3.png'
+import sp4 from './assets/projects/skillpath/sp4.png'
+import sp5 from './assets/projects/skillpath/sp5.png'
+import sp6 from './assets/projects/skillpath/sp6.png'
+import sp7 from './assets/projects/skillpath/sp7.png'
+import sp8 from './assets/projects/skillpath/sp8.png'
+import sp9 from './assets/projects/skillpath/sp9.png'
+import sp10 from './assets/projects/skillpath/sp10.png'
+import spMidtrans from './assets/projects/skillpath/sp_midtrans.jpg'
+
 // Graphic Projects - BahanKoe
 import g3 from './assets/projects/graphic/g3.png'
 import g4 from './assets/projects/graphic/g4.png'
@@ -62,6 +75,14 @@ interface Project {
 }
 
 const projectData: Project[] = [
+  {
+    id: 17,
+    category: 'web',
+    title: 'SkillPath LMS',
+    subtitle: 'Full-Stack Learning Management System',
+    description: 'Pengembangan platform Learning Management System (LMS) full-stack berbasis web bernama SkillPath LMS yang dibangun menggunakan Laravel 13, PHP 8.3, Inertia.js, React.js, Tailwind CSS, Headless UI, MySQL, dan Vite, serta DomPDF untuk penerbitan sertifikat kelulusan PDF secara otomatis. Sistem pembayaran terintegrasi dengan Midtrans (Midtrans Snap) sebagai payment gateway yang mendukung QRIS, GoPay, Virtual Account (BCA, BNI, BRI, Mandiri, Permata), Kartu Kredit, hingga gerai retail, lengkap dengan validasi kupon diskon/beasiswa dan pemantauan webhook transaksi. Untuk kemudahan akses pengguna, tersedia fitur daftar dan masuk menggunakan akun Google melalui integrasi langsung Google OAuth 2.0 API selain pendaftaran email standar. Fitur utama lainnya mencakup katalog Learning Path terstruktur, ruang belajar interaktif dengan kuis dan ujian akhir, forum diskusi, portal verifikasi sertifikat publik, dashboard progres siswa, serta panel analitik admin.',
+    images: [sp1, sp2, sp3, sp4, sp5, sp6, spMidtrans, sp7, sp8, sp9, sp10]
+  },
   {
     id: 16,
     category: 'web',
