@@ -999,7 +999,15 @@ function App() {
                         </div>
                       ) : (
                         <>
-                          <h3>{project.title}</h3>
+                          <div className="project-title-row">
+                            <h3>{project.title}</h3>
+                            {project.demoUrl && (
+                              <span className="project-live-badge">
+                                <span className="project-live-dot" aria-hidden="true" />
+                                <span>Live</span>
+                              </span>
+                            )}
+                          </div>
                           <p>{project.subtitle}</p>
                         </>
                       )}
@@ -1112,7 +1120,8 @@ function App() {
                         rel="noopener noreferrer"
                         className="modal-demo-link"
                       >
-                        <span>Lihat Live Demo (Netlify)</span>
+                        <span className="project-live-dot" aria-hidden="true" />
+                        <span>Live Demo (Netlify)</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M7 17L17 7M17 7H8M17 7V16" />
                         </svg>
