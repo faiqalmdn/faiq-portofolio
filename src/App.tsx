@@ -398,7 +398,7 @@ function App() {
       });
     }, {
       threshold: 0,
-      rootMargin: '0px 0px 40px 0px'
+      rootMargin: '-40px 0px -120px 0px'
     });
 
     revealElements.forEach(el => observer.observe(el));
@@ -678,8 +678,8 @@ function App() {
       </div>
 
       {/* Biography Section */}
-      <section id="bio" className="bio-section reveal">
-        <div className="bio-content">
+      <section id="bio" className="bio-section">
+        <div className="bio-content reveal">
           <div className="bio-title">
             <span className="bio-title-first">Bio</span>
             <span className="bio-title-second">grafi</span>
@@ -706,10 +706,10 @@ function App() {
       </section>
 
       {/* Combined Training & Experience Section */}
-      <section id="skills" className="skills-section reveal">
+      <section id="skills" className="skills-section">
         <div className="skills-container">
           {/* Left Column - Training */}
-          <div className="skills-column">
+          <div className="skills-column reveal">
             <div className="section-title">
               <span className="section-title-first">Pela</span>
               <span className="section-title-second">tihan</span>
@@ -773,7 +773,7 @@ function App() {
           </div>
 
           {/* Middle Column - Experience */}
-          <div className="skills-column">
+          <div className="skills-column reveal">
             <div className="section-title">
               <span className="section-title-first">Penga</span>
               <span className="section-title-second">laman</span>
@@ -814,7 +814,7 @@ function App() {
           </div>
 
           {/* Right Column - Education */}
-          <div className="skills-column">
+          <div className="skills-column reveal">
             <div className="section-title">
               <span className="section-title-first">Pendi</span>
               <span className="section-title-second">dikan</span>
@@ -850,8 +850,8 @@ function App() {
       </section>
 
       {/* Projects Section */}
-      <section id="projects" className="projects-section reveal">
-        <div className="projects-container">
+      <section id="projects" className="projects-section">
+        <div className="projects-container reveal">
           <div className="section-title projects-title reveal-up">
             <span className="section-title-first">My</span>
             <span className="section-title-second">projects</span>
