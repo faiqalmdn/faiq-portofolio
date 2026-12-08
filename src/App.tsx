@@ -25,10 +25,15 @@ import web2_4 from './assets/projects/kitabisa/kb4.png'
 import web2_5 from './assets/projects/kitabisa/kb5.png'
 import web2_6 from './assets/projects/kitabisa/kb6.png'
 
-// Web Project 3 - Wedding Invitation
-import web3_1 from './assets/projects/wedding/w1.png'
-import web3_2 from './assets/projects/wedding/w2.png'
-import web3_3 from './assets/projects/wedding/w3.png'
+// Web Project 3 - SakinahInvite
+import si1 from './assets/projects/sakinah/si1.png'
+import si2 from './assets/projects/sakinah/si2.png'
+import si3 from './assets/projects/sakinah/si3.png'
+import si4 from './assets/projects/sakinah/si4.png'
+import si5 from './assets/projects/sakinah/si5.png'
+import si6 from './assets/projects/sakinah/si6.png'
+import si7 from './assets/projects/sakinah/si7.png'
+import si8 from './assets/projects/sakinah/si8.png'
 
 // Web Project 4 - SkillPath LMS
 import sp1 from './assets/projects/skillpath/sp1.png'
@@ -88,10 +93,11 @@ const projectData: Project[] = [
   {
     id: 16,
     category: 'web',
-    title: 'Wedding Invitation',
-    subtitle: 'On-Going Project',
-    description: 'Pengembangan platform undangan digital yang mencakup halaman undangan interaktif dengan desain premium, serta dashboard manajemen klien dan tamu. Sistem ini sedang dalam tahap pengembangan (On-Going).',
-    images: [web3_1, web3_2, web3_3]
+    title: 'SakinahInvite',
+    subtitle: 'Full-Stack Digital Wedding Invitation',
+    demoUrl: 'https://sakinah-invite.netlify.app',
+    description: 'Pengembangan platform manajemen undangan pernikahan digital full-stack bernama SakinahInvite yang dibangun menggunakan Next.js 16 (App Router), React 19, TypeScript, dan Tailwind CSS 4, dengan penyimpanan data berbasis Netlify Database (PostgreSQL) serta manajemen audio unggahan menggunakan Netlify Blobs. Aplikasi ini menghadirkan katalog publik berisi 4 tema undangan mobile-first interaktif (Floral Romance, Tradisional Javanese, Modern Editorial, dan Olive Garden) lengkap dengan live preview dan tombol pemesanan langsung via WhatsApp Admin. Setiap undangan mendukung personalisasi nama tamu melalui parameter URL (?to=), pemutar musik latar otomatis (preset maupun unggahan MP3), hitung mundur acara, integrasi lokasi Google Maps, amplop digital dengan tombol salin nomor rekening/e-wallet, serta form konfirmasi kehadiran (RSVP) dan ucapan doa real-time. Dilengkapi pula autentikasi berbasis sesi untuk Dashboard Pembeli (manajemen daftar tamu, generator link personal & template pesan WhatsApp, rekap statistik RSVP, moderasi komentar) dan Dashboard Admin (pengaturan harga katalog & WhatsApp Admin, pembuatan akun pembeli, serta editor penuh konten undangan dan musik latar).',
+    images: [si1, si2, si3, si4, si5, si6, si7, si8]
   },
   {
     id: 1,
