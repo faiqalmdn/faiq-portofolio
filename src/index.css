@@ -75,6 +75,10 @@
   --live-badge-bg: rgba(22, 163, 74, 0.14);
   --live-badge-border: rgba(22, 163, 74, 0.35);
   --live-badge-color: #166534;
+  --highlight-badge-bg: linear-gradient(135deg, rgba(217, 119, 6, 0.2) 0%, rgba(245, 158, 11, 0.15) 100%);
+  --highlight-badge-border: rgba(180, 83, 9, 0.45);
+  --highlight-badge-color: #78350f;
+  --highlight-badge-shadow: 0 2px 10px rgba(180, 83, 9, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 [data-theme="dark"] {
@@ -132,6 +136,10 @@
   --live-badge-bg: rgba(34, 197, 94, 0.16);
   --live-badge-border: rgba(74, 222, 128, 0.35);
   --live-badge-color: #4ade80;
+  --highlight-badge-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, rgba(251, 191, 36, 0.14) 100%);
+  --highlight-badge-border: rgba(251, 191, 36, 0.48);
+  --highlight-badge-color: #fcd34d;
+  --highlight-badge-shadow: 0 0 14px rgba(245, 158, 11, 0.16), inset 0 1px 0 rgba(254, 243, 199, 0.22);
 }
 
 * {
@@ -2621,18 +2629,28 @@ body {
   overflow-wrap: anywhere;
 }
 
-.skills-badge {
-  display: inline-block;
+.skills-badge,
+.edu-pub-badge {
+  display: inline-flex;
+  align-items: center;
   width: fit-content;
-  padding: 0.2rem 0.6rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: var(--highlight-badge-bg);
+  border: 1px solid var(--highlight-badge-border);
+  color: var(--highlight-badge-color);
+  box-shadow: var(--highlight-badge-shadow);
+  font-family: var(--font-sans);
   font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  border-radius: 15px;
-  margin-bottom: 0.2rem;
+  transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.skills-badge {
+  margin-bottom: 0.25rem;
 }
 
 .skills-name {
@@ -2689,16 +2707,6 @@ body {
   letter-spacing: 0.08em;
   color: var(--text-dark);
   opacity: 0.65;
-}
-
-.edu-pub-badge {
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  padding: 0.15rem 0.5rem;
-  border-radius: 999px;
-  background: var(--name-popup-bg);
-  color: var(--name-popup-color);
 }
 
 .edu-pub-title {
