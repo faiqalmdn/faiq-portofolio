@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
@@ -9,14 +9,12 @@
   <title>Profil Falan | Portofolio Digital</title>
   <script>
     (function () {
-      var saved = localStorage.getItem('portfolio-theme');
-      if (saved === 'dark' || saved === 'light') {
-        document.documentElement.setAttribute('data-theme', saved);
-      }
+      var saved = localStorage.getItem('portfolio-theme-v2');
+      document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
     })();
   </script>
-  <script type="module" crossorigin src="/faiq-portofolio/assets/index-xEuJvxvT.js"></script>
-  <link rel="stylesheet" crossorigin href="/faiq-portofolio/assets/index-Cua5jx9r.css">
+  <script type="module" crossorigin src="/faiq-portofolio/assets/index-DJq2fA7u.js"></script>
+  <link rel="stylesheet" crossorigin href="/faiq-portofolio/assets/index-XdfBQO1M.css">
 </head>
 
 <body>
