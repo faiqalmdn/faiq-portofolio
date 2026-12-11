@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react'
+import { useCallback, useEffect, useState, useRef } from 'react'
 import './App.css'
 import profileImg from './assets/profile.jpg'
 import graduationImg from './assets/graduation.jpg'
@@ -306,6 +306,9 @@ function App() {
   const [activeCategory, setActiveCategory] = useState<'web' | 'graphic'>('web');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [lightboxImageIndex, setLightboxImageIndex] = useState<number | null>(null);
+  const lightboxTouchStartRef = useRef<number | null>(null);
+  const lightboxTouchEndRef = useRef<number | null>(null);
   const [highlightSocials, setHighlightSocials] = useState(false);
   const [activeSocial, setActiveSocial] = useState<{
     offset: number;
@@ -411,6 +414,46 @@ function App() {
 
   // Helper to get projects in active category
   const activeCategoryProjects = projectData.filter(p => p.category === activeCategory);
+
+  const closeProjectModal = () => {
+    setLightboxImageIndex(null);
+    setSelectedProject(null);
+  };
+
+  const stepLightbox = useCallback((delta: 1 | -1) => {
+    if (
+      !selectedProject ||
+      selectedProject.category !== 'web' ||
+      lightboxImageIndex === null ||
+      selectedProject.images.length <= 1
+    ) {
+      return;
+    }
+    const total = selectedProject.images.length;
+    const nextIdx = (lightboxImageIndex + delta + total) % total;
+    setLightboxImageIndex(nextIdx);
+    setCurrentImageIndex(nextIdx + (selectedProject.demoVideo ? 1 : 0));
+  }, [selectedProject, lightboxImageIndex]);
+
+  useEffect(() => {
+    if (!selectedProject || selectedProject.category !== 'web' || lightboxImageIndex === null) {
+      return;
+    }
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setLightboxImageIndex(null);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepLightbox(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepLightbox(-1);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedProject, lightboxImageIndex, stepLightbox]);
 
   useEffect(() => {
     if (selectedProject) {
@@ -1134,11 +1177,11 @@ function App() {
 
       {/* Project Modal */}
       {selectedProject && (
-        <div className="modal-overlay" onClick={() => setSelectedProject(null)}>
+        <div className="modal-overlay" onClick={closeProjectModal}>
           {selectedProject.category === 'graphic' ? (
             // Simple photo popup for graphic design
             <div className="graphic-popup" onClick={e => e.stopPropagation()}>
-              <button className="popup-close" onClick={() => setSelectedProject(null)}>&times;</button>
+              <button className="popup-close" onClick={closeProjectModal}>&times;</button>
               <img src={selectedProject.images[0]} alt={selectedProject.title} />
 
               {/* Navigation arrows to switch between projects */}
@@ -1156,7 +1199,7 @@ function App() {
           ) : (
             // Full modal for web projects
             <div className="modal-container" onClick={e => e.stopPropagation()}>
-              <button className="modal-close" onClick={() => setSelectedProject(null)}>&times;</button>
+              <button className="modal-close" onClick={closeProjectModal}>&times;</button>
               <div className="modal-content">
                 <div
                   className="modal-images-carousel"
@@ -1176,7 +1219,20 @@ function App() {
                     )}
                     {selectedProject.images.map((img, idx) => (
                       <div key={idx} className="carousel-slide">
-                        <img src={img} alt={`Slide ${idx + 1}`} />
+                        <button
+                          type="button"
+                          className="carousel-image-btn"
+                          onClick={() => setLightboxImageIndex(idx)}
+                          aria-label={`Perbesar gambar ${idx + 1} dari ${selectedProject.title}`}
+                        >
+                          <img src={img} alt={`${selectedProject.title} - Slide ${idx + 1}`} />
+                          <span className="carousel-zoom-hint" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <circle cx="11" cy="11" r="7" />
+                              <path d="M21 21l-4.35-4.35M11 8v6M8 11h6" />
+                            </svg>
+                          </span>
+                        </button>
                       </div>
                     ))}
                   </div>
@@ -1248,6 +1304,74 @@ function App() {
         </div>
       )
       }
+
+      {selectedProject && selectedProject.category === 'web' && lightboxImageIndex !== null && selectedProject.images[lightboxImageIndex] && (
+        <div
+          className="lightbox-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Pratinjau gambar ${lightboxImageIndex + 1} dari ${selectedProject.title}`}
+          onTouchStart={(e) => {
+            lightboxTouchStartRef.current = e.targetTouches[0].clientX;
+            lightboxTouchEndRef.current = null;
+          }}
+          onTouchMove={(e) => {
+            lightboxTouchEndRef.current = e.targetTouches[0].clientX;
+          }}
+          onTouchEnd={() => {
+            if (lightboxTouchStartRef.current === null || lightboxTouchEndRef.current === null) return;
+            const distance = lightboxTouchStartRef.current - lightboxTouchEndRef.current;
+            if (distance > 50) stepLightbox(1);
+            else if (distance < -50) stepLightbox(-1);
+            lightboxTouchStartRef.current = null;
+            lightboxTouchEndRef.current = null;
+          }}
+        >
+          <button
+            type="button"
+            className="lightbox-backdrop"
+            aria-label="Tutup pratinjau gambar"
+            onClick={() => setLightboxImageIndex(null)}
+          />
+          <button
+            type="button"
+            className="lightbox-close"
+            aria-label="Tutup pratinjau gambar"
+            onClick={() => setLightboxImageIndex(null)}
+          >
+            &times;
+          </button>
+          <div className="lightbox-stage">
+            <img
+              src={selectedProject.images[lightboxImageIndex]}
+              alt={`${selectedProject.title} - Gambar ${lightboxImageIndex + 1}`}
+            />
+          </div>
+          {selectedProject.images.length > 1 && (
+            <>
+              <button
+                type="button"
+                className="lightbox-nav prev"
+                aria-label="Gambar sebelumnya"
+                onClick={() => stepLightbox(-1)}
+              >
+                &#10229;
+              </button>
+              <button
+                type="button"
+                className="lightbox-nav next"
+                aria-label="Gambar berikutnya"
+                onClick={() => stepLightbox(1)}
+              >
+                &#10230;
+              </button>
+              <div className="lightbox-counter" aria-live="polite">
+                {lightboxImageIndex + 1} / {selectedProject.images.length}
+              </div>
+            </>
+          )}
+        </div>
+      )}
 
       {/* Fixed Footer */}
       <div className="fixed-footer">
