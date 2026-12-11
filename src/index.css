@@ -1885,7 +1885,57 @@ body {
 }
 
 /* Unified Carousel Image Styling */
-.carousel-slide img {
+.carousel-slide:has(video) {
+  padding-bottom: 4rem;
+}
+
+.carousel-video-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.carousel-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.carousel-video-play:hover {
+  background: rgba(79, 70, 229, 0.92);
+  transform: translate(-50%, -50%) scale(1.07);
+}
+
+.carousel-video-play:active {
+  transform: translate(-50%, -50%) scale(0.96);
+}
+
+.carousel-video-play svg {
+  width: 32px;
+  height: 32px;
+  margin-left: 3px;
+}
+
+.carousel-slide img,
+.carousel-slide video {
   border-radius: 20px;
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
   max-width: 100%;
@@ -2086,6 +2136,10 @@ body {
   margin-bottom: 3rem;
 }
 
+.modal-header:has(.modal-demo-link) .modal-subtitle {
+  margin-bottom: 1.25rem;
+}
+
 .modal-body h3 {
   font-size: 0.8rem;
   text-transform: uppercase;
@@ -2105,7 +2159,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  margin-top: 1.75rem;
+  margin-bottom: 2.25rem;
   padding: 0.7rem 1.25rem;
   border-radius: 999px;
   background: var(--name-popup-bg);
@@ -2610,6 +2664,110 @@ body {
   color: var(--text-dark);
   opacity: 0.85;
   margin-top: 0.3rem;
+}
+
+.edu-publication {
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--card-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.edu-pub-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.edu-pub-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dark);
+  opacity: 0.65;
+}
+
+.edu-pub-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--name-popup-bg);
+  color: var(--name-popup-color);
+}
+
+.edu-pub-title {
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-dark);
+  opacity: 0.92;
+}
+
+.edu-pub-venue {
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--text-dark);
+  opacity: 0.68;
+}
+
+.edu-pub-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+}
+
+.edu-pub-skills span {
+  font-size: 0.66rem;
+  font-weight: 500;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  color: var(--text-dark);
+  opacity: 0.88;
+}
+
+.edu-pub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.15rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  width: fit-content;
+  transition: opacity 0.2s ease;
+}
+
+.edu-pub-link:hover {
+  opacity: 0.7;
+}
+
+.edu-pub-link svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.edu-org-list {
+  margin: 0;
+  padding-left: 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-dark);
+  opacity: 0.9;
 }
 
 /* Keep old training/experience CSS for backward compatibility */

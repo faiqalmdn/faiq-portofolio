@@ -77,7 +77,7 @@ interface Project {
   images: string[];
   tools?: ('figma' | 'canva' | 'illustrator')[];
   demoUrl?: string;
-
+  demoVideo?: string;
 }
 
 const projectData: Project[] = [
@@ -87,6 +87,7 @@ const projectData: Project[] = [
     title: 'SkillPath LMS',
     subtitle: 'Full-Stack Learning Management System',
     demoUrl: 'https://skillpath-lms-demo.netlify.app',
+    demoVideo: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/skillpath-demo.mp4`,
     description: 'Pengembangan platform Learning Management System (LMS) full-stack berbasis web bernama SkillPath LMS yang dibangun menggunakan Laravel 13, PHP 8.3, Inertia.js, React.js, Tailwind CSS, Headless UI, MySQL, dan Vite, serta DomPDF untuk penerbitan sertifikat kelulusan PDF secara otomatis. Sistem pembayaran terintegrasi dengan Midtrans (Midtrans Snap) sebagai payment gateway yang mendukung QRIS, GoPay, Virtual Account (BCA, BNI, BRI, Mandiri, Permata), Kartu Kredit, hingga gerai retail, lengkap dengan validasi kupon diskon/beasiswa dan pemantauan webhook transaksi. Untuk kemudahan akses pengguna, tersedia fitur daftar dan masuk menggunakan akun Google melalui integrasi langsung Google OAuth 2.0 API selain pendaftaran email standar. Fitur utama lainnya mencakup katalog Learning Path terstruktur, ruang belajar interaktif dengan kuis dan ujian akhir, forum diskusi, portal verifikasi sertifikat publik, dashboard progres siswa, serta panel analitik admin.',
     images: [sp1, sp2, sp3, sp4, sp5, sp6, spMidtrans, sp7, sp8, sp9, sp10]
   },
@@ -96,6 +97,7 @@ const projectData: Project[] = [
     title: 'SakinahInvite',
     subtitle: 'Full-Stack Digital Wedding Invitation',
     demoUrl: 'https://sakinah-invite.netlify.app',
+    demoVideo: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/sakinah-demo.mp4`,
     description: 'Pengembangan platform manajemen undangan pernikahan digital full-stack bernama SakinahInvite yang dibangun menggunakan Next.js 16 (App Router), React 19, TypeScript, dan Tailwind CSS 4, dengan penyimpanan data berbasis Netlify Database (PostgreSQL) serta manajemen audio unggahan menggunakan Netlify Blobs. Aplikasi ini menghadirkan katalog publik berisi 4 tema undangan mobile-first interaktif (Floral Romance, Tradisional Javanese, Modern Editorial, dan Olive Garden) lengkap dengan live preview dan tombol pemesanan langsung via WhatsApp Admin. Setiap undangan mendukung personalisasi nama tamu melalui parameter URL (?to=), pemutar musik latar otomatis (preset maupun unggahan MP3), hitung mundur acara, integrasi lokasi Google Maps, amplop digital dengan tombol salin nomor rekening/e-wallet, serta form konfirmasi kehadiran (RSVP) dan ucapan doa real-time. Dilengkapi pula autentikasi berbasis sesi untuk Dashboard Pembeli (manajemen daftar tamu, generator link personal & template pesan WhatsApp, rekap statistik RSVP, moderasi komentar) dan Dashboard Admin (pengaturan harga katalog & WhatsApp Admin, pembuatan akun pembeli, serta editor penuh konten undangan dan musik latar).',
     images: [si1, si2, si3, si4, si5, si6, si7, si8]
   },
@@ -246,13 +248,58 @@ projectData.forEach(p => {
 
 type SocialBrand = 'whatsapp' | 'email' | 'github' | 'medium' | 'linkedin';
 
+function ModalVideoSlide({ src, poster, title, active }: { src: string; poster: string; title: string; active: boolean }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    if (!active) {
+      videoRef.current?.pause();
+    }
+  }, [active]);
+
+  return (
+    <div className="carousel-slide">
+      <div className="carousel-video-wrap">
+        <video
+          ref={videoRef}
+          src={src}
+          poster={poster}
+          controls
+          playsInline
+          preload="metadata"
+          aria-label={`Video demo ${title}`}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onEnded={() => setPlaying(false)}
+        />
+        {!playing && (
+          <button
+            type="button"
+            className="carousel-video-play"
+            aria-label={`Putar video demo ${title}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              void videoRef.current?.play();
+            }}
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.14v14l11-7-11-7z" />
+            </svg>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('portfolio-theme');
+      const saved = localStorage.getItem('portfolio-theme-v2');
       if (saved === 'dark' || saved === 'light') return saved;
     }
-    return 'light';
+    return 'dark';
   });
   const [hasToggledTheme, setHasToggledTheme] = useState(false);
   const [hideThemeHint, setHideThemeHint] = useState(false);
@@ -266,6 +313,9 @@ function App() {
   } | null>(null);
   const socialsTimerRef = useRef<number | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const selectedSlideCount = selectedProject
+    ? selectedProject.images.length + (selectedProject.demoVideo ? 1 : 0)
+    : 0;
 
   const handleSocialEnter = (
     e: React.MouseEvent<HTMLAnchorElement> | React.FocusEvent<HTMLAnchorElement>,
@@ -302,7 +352,6 @@ function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('portfolio-theme', theme);
   }, [theme]);
 
   useEffect(() => {
@@ -315,7 +364,11 @@ function App() {
   }, []);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+    setTheme((prev) => {
+      const next = prev === 'light' ? 'dark' : 'light';
+      localStorage.setItem('portfolio-theme-v2', next);
+      return next;
+    });
     setHasToggledTheme(true);
   };
 
@@ -347,10 +400,10 @@ function App() {
     const isRightSwipe = distance < -50;
 
     if (isLeftSwipe) {
-      setCurrentImageIndex((prev) => (prev < selectedProject.images.length - 1 ? prev + 1 : 0));
+      setCurrentImageIndex((prev) => (prev < selectedSlideCount - 1 ? prev + 1 : 0));
     }
     if (isRightSwipe) {
-      setCurrentImageIndex((prev) => (prev > 0 ? prev - 1 : selectedProject.images.length - 1));
+      setCurrentImageIndex((prev) => (prev > 0 ? prev - 1 : selectedSlideCount - 1));
     }
     setTouchStart(null);
     setTouchEnd(null);
@@ -837,6 +890,37 @@ function App() {
                   <p className="skills-org">UNIVERSITAS LAMBUNG MANGKURAT</p>
                   <p className="skills-period">2020-2025</p>
                   <p className="skills-desc">IPK : 3.84</p>
+                  <div className="edu-publication">
+                    <div className="edu-pub-meta">
+                      <span className="edu-pub-label">Publikasi</span>
+                      <span className="edu-pub-badge">SINTA 2</span>
+                    </div>
+                    <p className="edu-pub-title">
+                      Implementation of the Wasserstein Generative Adversarial Network with Gradient Penalty (WGAN-GP) Method to Address Class Imbalance in Alzheimer&rsquo;s Disease Magnetic Resonance Imaging (MRI) Datasets
+                    </p>
+                    <p className="edu-pub-venue">
+                      Indonesian Journal of Electronics, Electromedical Engineering, and Medical Informatics (IJEEEMI), Vol. 7 No. 3, 2025
+                    </p>
+                    <div className="edu-pub-skills" aria-label="Skill publikasi">
+                      <span>Python</span>
+                      <span>TensorFlow</span>
+                      <span>Keras</span>
+                      <span>Deep Learning</span>
+                      <span>Computer Vision</span>
+                      <span>Kaggle</span>
+                    </div>
+                    <a
+                      href="https://doi.org/10.35882/ijeeemi.v7i3.109"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="edu-pub-link"
+                    >
+                      <span>DOI: 10.35882/ijeeemi.v7i3.109</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7M17 7H8M17 7V16" />
+                      </svg>
+                    </a>
+                  </div>
                 </div>
               </div>
 
@@ -848,6 +932,14 @@ function App() {
                 <div className="skills-info">
                   <h3 className="skills-name">SMA Negeri 1 Banjarbaru</h3>
                   <p className="skills-period">2017-2020</p>
+                  <p className="skills-desc">Rata-rata Nilai Ijazah : 89.53</p>
+                  <div className="edu-publication">
+                    <span className="edu-pub-label">Organisasi</span>
+                    <ul className="edu-org-list">
+                      <li>Anggota Komisi 3 MPK — mengawasi Sekbid 5 dan 6</li>
+                      <li>Koordinator Sekbid 9 — Teknologi Informasi dan Komunikasi</li>
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1073,6 +1165,15 @@ function App() {
                   onTouchEnd={handleTouchEnd}
                 >
                   <div className="carousel-track" style={{ transform: `translateX(-${currentImageIndex * 100}%)` }}>
+                    {selectedProject.demoVideo && (
+                      <ModalVideoSlide
+                        key={selectedProject.demoVideo}
+                        src={selectedProject.demoVideo}
+                        poster={selectedProject.images[0]}
+                        title={selectedProject.title}
+                        active={currentImageIndex === 0}
+                      />
+                    )}
                     {selectedProject.images.map((img, idx) => (
                       <div key={idx} className="carousel-slide">
                         <img src={img} alt={`Slide ${idx + 1}`} />
@@ -1080,13 +1181,13 @@ function App() {
                     ))}
                   </div>
 
-                  {selectedProject.images.length > 1 && (
+                  {selectedSlideCount > 1 && (
                     <>
                       <button
                         className="carousel-nav prev"
                         onClick={(e) => {
                           e.stopPropagation();
-                          setCurrentImageIndex((prev) => (prev > 0 ? prev - 1 : selectedProject.images.length - 1));
+                          setCurrentImageIndex((prev) => (prev > 0 ? prev - 1 : selectedSlideCount - 1));
                         }}
                       >
                         &#10229;
@@ -1095,13 +1196,13 @@ function App() {
                         className="carousel-nav next"
                         onClick={(e) => {
                           e.stopPropagation();
-                          setCurrentImageIndex((prev) => (prev < selectedProject.images.length - 1 ? prev + 1 : 0));
+                          setCurrentImageIndex((prev) => (prev < selectedSlideCount - 1 ? prev + 1 : 0));
                         }}
                       >
                         &#10230;
                       </button>
                       <div className="carousel-dots">
-                        {selectedProject.images.map((_, idx) => (
+                        {Array.from({ length: selectedSlideCount }, (_, idx) => (
                           <div
                             key={idx}
                             className={`dot ${currentImageIndex === idx ? 'active' : ''}`}
@@ -1121,10 +1222,6 @@ function App() {
                     <span className="modal-category">Web / UI-UX</span>
                     <h2 className="modal-title">{selectedProject.title}</h2>
                     <p className="modal-subtitle">{selectedProject.subtitle}</p>
-                  </div>
-                  <div className="modal-body">
-                    <h3>Tentang Proyek</h3>
-                    <p>{selectedProject.description}</p>
                     {selectedProject.demoUrl && (
                       <a
                         href={selectedProject.demoUrl}
@@ -1139,6 +1236,10 @@ function App() {
                         </svg>
                       </a>
                     )}
+                  </div>
+                  <div className="modal-body">
+                    <h3>Tentang Proyek</h3>
+                    <p>{selectedProject.description}</p>
                   </div>
                 </div>
               </div>
