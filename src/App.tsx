@@ -48,6 +48,15 @@ import sp9 from './assets/projects/skillpath/sp9.png'
 import sp10 from './assets/projects/skillpath/sp10.png'
 import spMidtrans from './assets/projects/skillpath/sp_midtrans.jpg'
 
+// Web Project 5 - Yasmine Clara Photo Studio
+import yc1 from './assets/projects/yasmine-clara/yc1.png'
+import yc2 from './assets/projects/yasmine-clara/yc2.png'
+import yc3 from './assets/projects/yasmine-clara/yc3.png'
+import yc4 from './assets/projects/yasmine-clara/yc4.png'
+import yc5 from './assets/projects/yasmine-clara/yc5.png'
+import yc6 from './assets/projects/yasmine-clara/yc6.png'
+import yc7 from './assets/projects/yasmine-clara/yc7.png'
+
 // Graphic Projects - BahanKoe
 import g3 from './assets/projects/graphic/g3.png'
 import g4 from './assets/projects/graphic/g4.png'
@@ -81,6 +90,15 @@ interface Project {
 }
 
 const projectData: Project[] = [
+  {
+    id: 18,
+    category: 'web',
+    title: 'Yasmine Clara Studio',
+    subtitle: 'Company Profile — Photo Studio',
+    demoUrl: 'https://yasmine-clara-studio.vercel.app/',
+    description: 'Pengembangan website Company Profile responsif untuk Yasmine Clara Photo Studio (Malang) yang dibangun menggunakan HTML5, CSS3, dan Vanilla JavaScript dengan arsitektur ringan, animasi reveal yang halus, serta tampilan editorial bernuansa olive dan krem. Website ini menyajikan halaman utama dengan trust card rating klien dan marquee layanan, profil studio, katalog 9 kategori layanan fotografi (Engagement, Maternity, Portrait, Family, Graduation, Product, Wedding, Event, dan Self Photo Studio), galeri Momen Pilihan dan behind-the-scenes studio, daftar harga interaktif lengkap dengan modal rincian paket, galeri konsep, serta FAQ. Untuk reservasi, tersedia formulir booking online yang terintegrasi dengan Vercel Serverless Function, webhook Google Sheets (Apps Script) untuk pencatatan otomatis, serta tombol pemesanan langsung via WhatsApp.',
+    images: [yc1, yc2, yc3, yc4, yc5, yc6, yc7]
+  },
   {
     id: 17,
     category: 'web',
@@ -1286,7 +1304,13 @@ function App() {
                         className="modal-demo-link"
                       >
                         <span className="project-live-dot" aria-hidden="true" />
-                        <span>Live Demo (Netlify)</span>
+                        <span>
+                          {selectedProject.demoUrl.includes('vercel.app')
+                            ? 'Live Demo (Vercel)'
+                            : selectedProject.demoUrl.includes('netlify.app')
+                              ? 'Live Demo (Netlify)'
+                              : 'Live Demo'}
+                        </span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M7 17L17 7M17 7H8M17 7V16" />
                         </svg>
