@@ -57,6 +57,16 @@ import yc5 from './assets/projects/yasmine-clara/yc5.png'
 import yc6 from './assets/projects/yasmine-clara/yc6.png'
 import yc7 from './assets/projects/yasmine-clara/yc7.png'
 
+// Web Project 6 - E-Surat Internal
+import es1 from './assets/projects/e-surat/es1.png'
+import es2 from './assets/projects/e-surat/es2.png'
+import es3 from './assets/projects/e-surat/es3.png'
+import es4 from './assets/projects/e-surat/es4.png'
+import es5 from './assets/projects/e-surat/es5.png'
+import es6 from './assets/projects/e-surat/es6.png'
+import es7 from './assets/projects/e-surat/es7.png'
+import es8 from './assets/projects/e-surat/es8.png'
+
 // Graphic Projects - BahanKoe
 import g3 from './assets/projects/graphic/g3.png'
 import g4 from './assets/projects/graphic/g4.png'
@@ -90,6 +100,15 @@ interface Project {
 }
 
 const projectData: Project[] = [
+  {
+    id: 19,
+    category: 'web',
+    title: 'E-Surat Internal',
+    subtitle: 'Web App Administrasi & Generator Surat Otomatis',
+    demoVideo: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/esurat-demo.mp4`,
+    description: 'Pengembangan aplikasi Web App administrasi dan generator surat internal berbasis Google Apps Script (GAS), HTML5, Tailwind CSS, Google Sheets, Google Docs, dan Google Drive untuk kebutuhan operasional perusahaan. Sistem ini mendukung penomoran surat otomatis yang aman dari duplikasi menggunakan LockService dengan format dinamis serta mode reset tahunan atau bulanan (konversi bulan angka ke angka Romawi otomatis). Aplikasi menyediakan 5 template surat resmi ber-kop perusahaan lengkap dengan logo (Surat Tugas, Surat Pengantar, Surat Undangan, Surat Perjalanan Dinas, dan Surat Keterangan) yang otomatis dicetak ke Google Docs, diekspor ke PDF, dan diarsipkan terstruktur ke subfolder Google Drive per Tahun/Bulan. Fitur utama lainnya mencakup Dashboard & Buku Agenda dengan KPI harian/bulanan/tahunan, pencarian dan filter real-time, form Surat Tugas dengan pilihan pegawai dari dropdown Master Pegawai maupun mode Tulis Manual, opsi tanda tangan bertingkat (Kepala Bagian dan Direktur Utama), autentikasi peran Admin vs Staf, caching data master berbasis CacheService, serta panel Pengaturan & Master Pegawai khusus Admin.',
+    images: [es1, es2, es3, es4, es5, es6, es7, es8]
+  },
   {
     id: 18,
     category: 'web',
