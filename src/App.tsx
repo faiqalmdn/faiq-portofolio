@@ -86,6 +86,7 @@ import photoshopIcon from './assets/photoshop.png'
 import lightroomIcon from './assets/lightroom.png'
 import illustratorIcon from './assets/illustrator.png'
 import mysqlIcon from './assets/mysql.png'
+import pythonIcon from './assets/python.png'
 
 
 interface Project {
@@ -664,7 +665,7 @@ function App() {
         </div>
 
         {/* Floating Icons - Right Side */}
-        <div className="floating-icon" style={{ '--x': '75%', '--y': '36%', '--rotate': '10deg', '--delay': '0.3s' } as React.CSSProperties}>
+        <div className="floating-icon" style={{ '--x': '75%', '--y': '35%', '--rotate': '10deg', '--delay': '0.3s' } as React.CSSProperties}>
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <circle cx="12" cy="12" r="2.139" fill="#61DAFB" />
             <ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#61DAFB" strokeWidth="0.8" />
@@ -673,7 +674,7 @@ function App() {
           </svg>
           <span className="icon-name">React</span>
         </div>
-        <div className="floating-icon" style={{ '--x': '78%', '--y': '48%', '--rotate': '-8deg', '--delay': '0.5s' } as React.CSSProperties}>
+        <div className="floating-icon" style={{ '--x': '79%', '--y': '45.5%', '--rotate': '-8deg', '--delay': '0.5s' } as React.CSSProperties}>
           <svg viewBox="0 0 38 57" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M19 28.5C19 25.8478 20.0536 23.3043 21.9289 21.4289C23.8043 19.5536 26.3478 18.5 29 18.5C31.6522 18.5 34.1957 19.5536 36.0711 21.4289C37.9464 23.3043 39 25.8478 39 28.5C39 31.1522 37.9464 33.6957 36.0711 35.5711C34.1957 37.4464 31.6522 38.5 29 38.5C26.3478 38.5 23.8043 37.4464 21.9289 35.5711C20.0536 33.6957 19 31.1522 19 28.5Z" fill="#1ABCFE" />
             <path d="M0 47.5C0 44.8478 1.05357 42.3043 2.92893 40.4289C4.8043 38.5536 7.34784 37.5 10 37.5C12.6522 37.5 15.1957 38.5536 17.0711 40.4289C18.9464 42.3043 20 44.8478 20 47.5C20 50.1522 18.9464 52.6957 17.0711 54.5711C15.1957 56.4464 12.6522 57.5 10 57.5C7.34784 57.5 4.8043 56.4464 2.92893 54.5711C1.05357 52.6957 0 50.1522 0 47.5Z" fill="#0ACF83" />
@@ -683,15 +684,19 @@ function App() {
           </svg>
           <span className="icon-name">Figma</span>
         </div>
-        <div className="floating-icon" style={{ '--x': '72%', '--y': '60%', '--rotate': '8deg', '--delay': '1.5s' } as React.CSSProperties}>
+        <div className="floating-icon" style={{ '--x': '73%', '--y': '56%', '--rotate': '8deg', '--delay': '1.5s' } as React.CSSProperties}>
           <svg viewBox="0 0 24 24" fill="#FF2D20" xmlns="http://www.w3.org/2000/svg">
             <path d="M23.642 5.43a.364.364 0 01.014.1v5.149c0 .135-.073.26-.189.326l-4.323 2.49v4.934a.378.378 0 01-.188.326L9.93 23.949a.316.316 0 01-.066.027c-.008.002-.016.008-.024.01a.348.348 0 01-.192 0c-.011-.002-.02-.008-.03-.012-.02-.006-.043-.012-.063-.025L.533 18.755a.376.376 0 01-.189-.326V2.974c0-.033.005-.066.014-.098.003-.012.01-.02.014-.032a.369.369 0 01.023-.058c.004-.013.015-.022.023-.033l.033-.045c.012-.01.025-.018.037-.027.014-.012.027-.024.041-.034h.001L5.044.05a.375.375 0 01.378 0L9.936 2.64h.002c.013.01.027.021.04.033l.038.027c.013.014.02.03.033.045.008.011.02.021.025.033.01.02.017.038.024.058.003.011.01.021.013.032.01.031.014.064.014.098v9.652l3.76-2.164V5.527c0-.033.004-.066.013-.098.003-.01.01-.02.013-.032a.487.487 0 01.024-.059c.007-.012.018-.02.025-.033.012-.015.021-.03.033-.043.012-.012.025-.02.037-.028.014-.01.026-.023.041-.032h.001l4.513-2.598a.377.377 0 01.378 0l4.513 2.598c.016.01.027.021.042.031.012.01.025.018.036.028.013.014.022.03.034.044.008.012.019.021.024.033.011.02.018.04.024.06.006.01.012.021.015.032zm-.74 5.032V6.179l-1.578.908-2.182 1.256v4.283zm-4.514 7.75v-4.287l-2.147 1.225-6.126 3.498v4.325zM1.093 3.624v14.588l8.273 4.761v-4.325l-4.322-2.445-.002-.003-.002-.002c-.014-.01-.025-.021-.04-.031-.012-.01-.025-.018-.035-.027l-.001-.002c-.013-.012-.021-.025-.031-.04-.01-.011-.021-.022-.028-.036h-.002c-.008-.014-.013-.031-.02-.047-.006-.016-.014-.027-.018-.043a.49.49 0 01-.008-.057c-.002-.014-.006-.027-.006-.041V5.789l-2.18-1.257zM5.23.817L1.47 2.974l3.76 2.164 3.758-2.164zm1.956 13.505l2.182-1.256V3.624l-1.58.91-2.182 1.255v9.435zm11.581-10.95l-3.76 2.163 3.76 2.163 3.759-2.164zm-.376 4.978L16.21 7.094l-1.58-.909v4.283l2.182 1.256 1.58.908zm-8.65 9.654l5.514-3.148 2.756-1.572-3.757-2.163-4.323 2.489-3.941 2.27z" />
           </svg>
           <span className="icon-name">Laravel</span>
         </div>
-        <div className="floating-icon" style={{ '--x': '78%', '--y': '72%', '--rotate': '-10deg', '--delay': '0.8s' } as React.CSSProperties}>
+        <div className="floating-icon" style={{ '--x': '79%', '--y': '66.5%', '--rotate': '-10deg', '--delay': '0.8s' } as React.CSSProperties}>
           <img src={mysqlIcon} alt="MySQL" />
           <span className="icon-name">MySQL</span>
+        </div>
+        <div className="floating-icon" style={{ '--x': '74%', '--y': '77%', '--rotate': '9deg', '--delay': '1.1s' } as React.CSSProperties}>
+          <img src={pythonIcon} alt="Python" />
+          <span className="icon-name">Python</span>
         </div>
 
         <div className="hero-socials-wrap reveal-up">
