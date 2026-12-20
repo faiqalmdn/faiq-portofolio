@@ -85,6 +85,7 @@ import canvaLogo from './assets/tools/canva-logo.jpg'
 import photoshopIcon from './assets/photoshop.png'
 import lightroomIcon from './assets/lightroom.png'
 import illustratorIcon from './assets/illustrator.png'
+import mysqlIcon from './assets/mysql.png'
 
 
 interface Project {
@@ -689,11 +690,8 @@ function App() {
           <span className="icon-name">Laravel</span>
         </div>
         <div className="floating-icon" style={{ '--x': '78%', '--y': '72%', '--rotate': '-10deg', '--delay': '0.8s' } as React.CSSProperties}>
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="24" height="24" rx="4" fill="#00758F" />
-            <text x="12" y="15" textAnchor="middle" fill="white" fontSize="7" fontWeight="bold">SQL</text>
-          </svg>
-          <span className="icon-name">SQL</span>
+          <img src={mysqlIcon} alt="MySQL" />
+          <span className="icon-name">MySQL</span>
         </div>
 
         <div className="hero-socials-wrap reveal-up">
